@@ -28,4 +28,4 @@ const contactSchema = new mongoose.Schema({
   timestamps: true,
 });
 
-module.exports = mongoose.model('ContactMessage', contactSchema);
+module.exports = mongoose.model('contactMessage', contactSchema);

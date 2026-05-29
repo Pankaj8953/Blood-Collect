@@ -59,4 +59,4 @@ const emergencySchema = new mongoose.Schema({
   timestamps: true,
 });
 
-module.exports = mongoose.model('EmergencyRequest', emergencySchema);
+module.exports = mongoose.model('emergencyRequest', emergencySchema);

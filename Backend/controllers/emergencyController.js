@@ -63,7 +63,7 @@
 // };
 
 const Emergency =
-require("../models/EmergencyRequest");
+require("../models/emergencyRequest");
 
 const createEmergency = async (req,res)=>{
 

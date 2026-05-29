@@ -1,8 +1,8 @@
 // controllers/adminController.js
 
-const User             = require('../models/User');
-const EmergencyRequest = require('../models/EmergencyRequest');
-const ContactMessage   = require('../models/ContactMessage');
+const user             = require('../models/user');
+const emergencyRequest = require('../models/emergencyRequest');
+const contactMessage   = require('../models/contactMessage');
 
 // GET /api/admin/users
 const getAllUsers = async (req, res) => {

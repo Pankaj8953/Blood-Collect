@@ -1,6 +1,6 @@
 // controllers/contactController.js
 
-const ContactMessage = require('../models/ContactMessage');
+const ContactMessage = require('../models/contactMessage');
 
 // POST /api/contact
 const submitContact = async (req, res) => {
