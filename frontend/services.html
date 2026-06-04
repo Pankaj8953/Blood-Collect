@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Charges – Blood Connect Sonbhadra U.P.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:        #C8102E;
+    --red-dark:   #8B0000;
+    --red-light:  #FF3B5C;
+    --red-glow:   rgba(200,16,46,0.25);
+    --cream:      #FFF8F8;
+    --white:      #FFFFFF;
+    --gray-100:   #F5F2F2;
+    --gray-200:   #EDE8E8;
+    --gray-500:   #9E9090;
+    --gray-700:   #4A3F3F;
+    --gray-900:   #1A1010;
+    --glass-bg:   rgba(255,255,255,0.65);
+    --glass-border: rgba(200,16,46,0.12);
+    --shadow:     0 8px 40px rgba(200,16,46,0.10);
+    --radius:     18px;
+    --radius-sm:  10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--gray-700);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── BACKGROUND BLOBS ── */
+  .bg-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+    animation: blobDrift 18s ease-in-out infinite alternate;
+  }
+  .bg-blob-1 { width: 600px; height: 600px; background: var(--red); top: -200px; left: -200px; }
+  .bg-blob-2 { width: 400px; height: 400px; background: var(--red-light); bottom: -100px; right: -100px; animation-delay: -9s; }
+  @keyframes blobDrift { to { transform: translate(40px,30px) scale(1.05); } }
+
+  /* ── LAYOUT ── */
+  .page { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* ── TOP NAV BAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,248,248,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--red-dark);
+    text-decoration: none;
+  }
+  .topbar-logo svg { flex-shrink: 0; }
+  .topbar-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: .68rem; font-weight: 600; letter-spacing: .04em;
+    padding: 4px 12px; border-radius: 20px;
+    animation: pulse-badge 2s ease-in-out infinite;
+  }
+  @keyframes pulse-badge { 0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.4)} 50%{box-shadow:0 0 0 6px rgba(200,16,46,0)} }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 72px 20px 40px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-icon-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    box-shadow: 0 0 0 12px rgba(200,16,46,.12), 0 16px 40px rgba(200,16,46,.3);
+    margin-bottom: 28px;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.13); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.08); }
+    56%     { transform: scale(1); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900; line-height: 1.15;
+    color: var(--gray-900);
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero p {
+    font-size: 1.05rem; color: var(--gray-500); font-weight: 400;
+    max-width: 480px; margin: 0 auto 28px;
+    line-height: 1.65;
+  }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero-tag {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--white); border: 1px solid var(--gray-200);
+    color: var(--gray-700); font-size: .8rem; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .hero-tag svg { color: var(--red); }
+
+  /* ── GLASS CARD ── */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex; align-items: center; gap: 10px;
+    font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 16px;
+  }
+  .section-label::after {
+    content:''; flex: 1; height: 1px; background: var(--glass-border);
+  }
+
+  /* ── SERVICE CARDS ── */
+  .services-grid { display: grid; gap: 16px; margin-bottom: 24px; }
+  @media(min-width:600px) { .services-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .svc-card {
+    padding: 28px 22px 24px;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    text-align: center;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    cursor: default;
+    animation: fadeUp .7s ease both;
+  }
+  .svc-card:nth-child(1) { animation-delay: .1s; }
+  .svc-card:nth-child(2) { animation-delay: .2s; }
+  .svc-card:nth-child(3) { animation-delay: .3s; }
+  .svc-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(200,16,46,.15);
+    border-color: rgba(200,16,46,.3);
+  }
+  .svc-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #fff0f0, #ffe0e0);
+    border: 1.5px solid rgba(200,16,46,.15);
+  }
+  .svc-icon svg { color: var(--red); }
+  .svc-num {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gray-500);
+  }
+  .svc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--gray-900);
+    line-height: 1.3;
+  }
+  .svc-desc { font-size: .85rem; color: var(--gray-500); line-height: 1.5; }
+  .svc-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; font-weight: 900; color: var(--red);
+    letter-spacing: -.02em;
+  }
+  .svc-price sup { font-size: 1rem; vertical-align: super; }
+
+  /* ── BREAKDOWN TABLE ── */
+  .breakdown {
+    padding: 28px 28px 24px;
+    margin-bottom: 24px;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .breakdown table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .breakdown thead th {
+    font-size: .7rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gray-500);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gray-200);
+    text-align: left;
+  }
+  .breakdown thead th:last-child { text-align: right; }
+  .breakdown tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .2s; }
+  .breakdown tbody tr:hover { background: rgba(200,16,46,.03); }
+  .breakdown tbody td { padding: 13px 0; color: var(--gray-700); }
+  .breakdown tbody td:last-child { text-align: right; font-weight: 600; color: var(--red-dark); }
+  .breakdown tfoot td {
+    padding-top: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--gray-900);
+  }
+  .breakdown tfoot td:last-child { color: var(--red); font-size: 1.5rem; text-align: right; }
+
+  /* ── TOTAL BOX ── */
+  .total-box {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 28px;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(200,16,46,.35);
+    animation: fadeUp .7s .4s ease both;
+    position: relative; overflow: hidden;
+  }
+  .total-box::after {
+    content: '';
+    position: absolute; right: -40px; top: -40px;
+    width: 160px; height: 160px;
+    border: 30px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .total-label { font-size: .8rem; font-weight: 600; opacity: .8; margin-bottom: 4px; letter-spacing: .05em; }
+  .total-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+  .total-amount { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; letter-spacing: -.04em; }
+  .total-amount sup { font-size: 1.3rem; vertical-align: super; }
+
+  /* ── NOTICE ── */
+  .notice {
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    background: #fff9f0;
+    border: 1.5px solid rgba(255,160,0,.25);
+    border-radius: var(--radius);
+    animation: fadeUp .7s .45s ease both;
+  }
+  .notice-header {
+    display: flex; align-items: center; gap: 9px;
+    font-weight: 600; color: #b45309; font-size: .9rem; margin-bottom: 14px;
+  }
+  .notice ul { list-style: none; display: flex; flex-direction: column; gap: 9px; padding: 0; }
+  .notice ul li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: .87rem; color: var(--gray-700); line-height: 1.55;
+  }
+  .notice ul li::before {
+    content: '✦'; color: #d97706; flex-shrink: 0; font-size: .65rem; margin-top: 4px;
+  }
+
+  /* ── FREE BADGE ── */
+  .free-badge-wrap {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 24px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg,#f0fdf4,#dcfce7);
+    border: 1.5px solid rgba(22,163,74,.2);
+    margin-bottom: 24px;
+    animation: fadeUp .7s .5s ease both;
+  }
+  .free-badge-icon { font-size: 1.8rem; }
+  .free-badge-text strong { color: #15803d; font-size: .9rem; display: block; margin-bottom: 2px; }
+  .free-badge-text span { font-size: .82rem; color: #166534; }
+
+  /* ── PAYMENT SECTION ── */
+  .payment-section {
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    animation: fadeUp .7s .55s ease both;
+  }
+  .terms-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px; border-radius: var(--radius-sm);
+    background: var(--gray-100);
+    margin-bottom: 22px;
+    cursor: pointer;
+  }
+  .terms-row input[type="checkbox"] {
+    width: 18px; height: 18px; flex-shrink: 0; cursor: pointer;
+    accent-color: var(--red); margin-top: 1px;
+  }
+  .terms-row label {
+    font-size: .85rem; color: var(--gray-700); line-height: 1.55; cursor: pointer;
+  }
+  .terms-row label a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .terms-row label a:hover { text-decoration: underline; }
+
+  .btn-group { display: flex; flex-direction: column; gap: 12px; }
+  @media(min-width:500px) { .btn-group { flex-direction: row; } }
+
+  .btn-pay {
+    flex: 2;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    color: #fff; border: none; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; letter-spacing: .01em;
+    box-shadow: 0 6px 24px rgba(200,16,46,.4);
+    transition: transform .25s ease, box-shadow .25s ease, opacity .25s;
+    position: relative; overflow: hidden;
+  }
+  .btn-pay:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(200,16,46,.5); }
+  .btn-pay:active:not(:disabled) { transform: translateY(0); }
+  .btn-pay:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-pay.loading .btn-pay-text { visibility: hidden; }
+  .btn-pay.loading .btn-spinner { display: flex; }
+
+  .btn-spinner {
+    display: none; position: absolute;
+    align-items: center; justify-content: center;
+    inset: 0;
+  }
+  .spinner-ring {
+    width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.4);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .btn-back {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 16px 20px;
+    background: #fff; color: var(--gray-700);
+    border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .btn-back:hover { background: var(--gray-100); border-color: var(--gray-500); color: var(--gray-900); }
+
+  .secure-note {
+    margin-top: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: .78rem; color: var(--gray-500);
+  }
+  .secure-note svg { color: #22c55e; }
+
+  /* ── FAQ ── */
+  .faq-section { margin-bottom: 24px; animation: fadeUp .7s .6s ease both; }
+  .faq-item {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .faq-item:hover { border-color: rgba(200,16,46,.25); }
+  .faq-q {
+    width: 100%; background: none; border: none; text-align: left;
+    padding: 16px 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600;
+    color: var(--gray-900); transition: color .2s;
+  }
+  .faq-q:hover { color: var(--red); }
+  .faq-q svg { flex-shrink: 0; transition: transform .3s ease; color: var(--gray-500); }
+  .faq-item.open .faq-q svg { transform: rotate(180deg); color: var(--red); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+    font-size: .87rem; color: var(--gray-500); line-height: 1.65;
+    padding: 0 20px;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 18px; }
+
+  /* ── EMERGENCY CONTACT ── */
+  .emergency-card {
+    padding: 24px 28px;
+    background: linear-gradient(135deg,#1a1010,#2d0a0a);
+    border-radius: var(--radius);
+    color: #fff; margin-bottom: 24px;
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+    animation: fadeUp .7s .65s ease both;
+    position: relative; overflow: hidden;
+  }
+  .emergency-card::before {
+    content: '';
+    position: absolute; left: -30px; top: -30px;
+    width: 150px; height: 150px;
+    border: 25px solid rgba(200,16,46,.15);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ec-left h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; margin-bottom: 4px;
+  }
+  .ec-left p { font-size: .83rem; opacity: .6; }
+  .ec-right { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ec-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px;
+    font-family: 'DM Sans',sans-serif; font-size: .85rem; font-weight: 600;
+    text-decoration: none; transition: opacity .2s, transform .2s;
+  }
+  .ec-btn:hover { opacity: .85; transform: translateY(-1px); }
+  .ec-btn-call { background: var(--red); color: #fff; }
+  .ec-btn-wa { background: #25D366; color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px 28px;
+    border-top: 1px solid var(--gray-200);
+    animation: fadeUp .7s .7s ease both;
+  }
+  footer .foot-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--red-dark);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  footer p { font-size: .82rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 4px; }
+  footer .copy { font-size: .75rem; color: var(--gray-500); margin-top: 16px; }
+  footer .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 12px; }
+  footer .foot-links a { font-size: .8rem; color: var(--gray-500); text-decoration: none; transition: color .2s; }
+  footer .foot-links a:hover { color: var(--red); }
+
+  /* ── SUCCESS / FAIL MODALS ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+    z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.show { display: flex; animation: fadeIn .3s ease; }
+  .modal {
+    background: var(--white); border-radius: var(--radius);
+    padding: 40px 36px; max-width: 400px; width: 100%;
+    text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.18);
+    animation: scaleIn .35s ease;
+  }
+  .modal-icon { font-size: 3.5rem; margin-bottom: 14px; }
+  .modal h2 { font-family: 'Playfair Display',serif; font-size: 1.5rem; margin-bottom: 8px; }
+  .modal p { font-size: .9rem; color: var(--gray-500); line-height: 1.6; margin-bottom: 24px; }
+  .modal-close {
+    padding: 12px 32px; border: none; border-radius: 8px;
+    font-family: 'DM Sans',sans-serif; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: opacity .2s;
+  }
+  .modal-close:hover { opacity: .8; }
+  .modal-success .modal-close { background: var(--red); color: #fff; }
+  .modal-fail .modal-close { background: var(--gray-200); color: var(--gray-900); }
+
+  @keyframes scaleIn { from { transform: scale(.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp  { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── RAZORPAY BADGE ── */
+  .rp-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    padding: 6px 14px; font-size: .75rem; color: var(--gray-500);
+    background: var(--white); margin-top: 14px;
+  }
+  .rp-badge svg { color: #3395FF; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(200,16,46,.25); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="bg-blob bg-blob-1"></div>
+<div class="bg-blob bg-blob-2"></div>
+
+<!-- ── TOP NAV ── -->
+<nav class="topbar">
+  <a href="#" class="topbar-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 25C14 25 4 17.5 4 11a6 6 0 0 1 10-4.47A6 6 0 0 1 24 11c0 6.5-10 14-10 14Z" fill="#C8102E"/>
+      <path d="M14 18v-6M11 15h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Blood Connect Sonbhadra
+  </a>
+  <span class="topbar-badge">🚨 Emergency</span>
+</nav>
+
+<!-- ── PAGE ── -->
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-icon-wrap">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <path d="M22 38S6 27.4 6 16.8A9 9 0 0 1 22 9.6 9 9 0 0 1 38 16.8C38 27.4 22 38 22 38Z" fill="white" opacity=".95"/>
+        <path d="M22 26v-8M18 22h8" stroke="#C8102E" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Emergency <span>Blood Support</span> Services</h1>
+    <p>Fast donor matching and emergency assistance for critical blood requirements across Sonbhadra, U.P.</p>
+    <div class="hero-tags">
+      <span class="hero-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Verified Donors</span>
+      <span class="hero-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>24/7 Support</span>
+      <span class="hero-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Instant Alerts</span>
+      <span class="hero-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure Payment</span>
+    </div>
+  </section>
+
+  <!-- SERVICE CARDS -->
+  <div class="section-label">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    Service Breakdown
+  </div>
+
+  <div class="services-grid">
+    <!-- Card 1 -->
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </div>
+      <span class="svc-num">01</span>
+      <div class="svc-name">Emergency Donor Search</div>
+      <div class="svc-desc">Rapidly locate available donors by blood group and proximity in your district</div>
+      <div class="svc-price"><sup>₹</sup>49</div>
+    </div>
+    <!-- Card 2 -->
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12 19.79 19.79 0 0 1 1.13 3.38 2 2 0 0 1 3.12 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M15 7h6M18 4v6"/></svg>
+      </div>
+      <span class="svc-num">02</span>
+      <div class="svc-name">Priority SMS & Call Alerts</div>
+      <div class="svc-desc">Instant multi-channel notifications sent to nearby active donors</div>
+      <div class="svc-price"><sup>₹</sup>30</div>
+    </div>
+    <!-- Card 3 -->
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <span class="svc-num">03</span>
+      <div class="svc-name">Verified Donor Matching</div>
+      <div class="svc-desc">Connect with ID-verified and health-screened active donors only</div>
+      <div class="svc-price"><sup>₹</sup>20</div>
+    </div>
+  </div>
+
+  <!-- BREAKDOWN TABLE -->
+  <div class="glass breakdown">
+    <div class="section-label" style="margin-bottom:18px;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Itemised Summary
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Description</th>
+          <th>Charge</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Emergency Donor Search</strong></td>
+          <td style="color:var(--gray-500);font-size:.82rem;">Location-based rapid search</td>
+          <td>₹49</td>
+        </tr>
+        <tr>
+          <td><strong>Priority SMS & Call Alerts</strong></td>
+          <td style="color:var(--gray-500);font-size:.82rem;">Multi-channel donor outreach</td>
+          <td>₹30</td>
+        </tr>
+        <tr>
+          <td><strong>Verified Donor Matching</strong></td>
+          <td style="color:var(--gray-500);font-size:.82rem;">Screening & verification fee</td>
+          <td>₹20</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Total Service Charges</td>
+          <td>₹99</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- TOTAL BOX -->
+  <div class="total-box">
+    <div>
+      <div class="total-label">ONE-TIME PAYMENT</div>
+      <div class="total-title">Total Service Charge</div>
+    </div>
+    <div class="total-amount"><sup>₹</sup>99</div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <div class="notice-header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Important Notice — Please Read
+    </div>
+    <ul>
+      <li>Blood is <strong>not being sold</strong> under any circumstance. We are a coordination platform only.</li>
+      <li>These charges cover emergency coordination, donor communication support, verification costs, and platform maintenance.</li>
+      <li>All blood donation remains entirely <strong>voluntary and free of cost</strong> for the donor.</li>
+      <li>Charges are non-refundable once the emergency search process has been initiated.</li>
+    </ul>
+  </div>
+
+  <!-- FREE BADGE -->
+  <div class="free-badge-wrap">
+    <div class="free-badge-icon">🩸</div>
+    <div class="free-badge-text">
+      <strong>Blood Donation is Always Free</strong>
+      <span>Donors give voluntarily — no money exchanges hands for blood itself. ₹99 is for coordination services only.</span>
+    </div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="glass payment-section">
+    <div class="section-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Secure Payment
+    </div>
+
+    <div class="terms-row" onclick="document.getElementById('tc').click()">
+      <input type="checkbox" id="tc">
+      <label for="tc" onclick="event.stopPropagation()">
+        I have read and agree to the <a href="#faq">Terms & Conditions</a> and understand that ₹99 is charged for coordination services only, and that blood donation is voluntary and free.
+      </label>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-pay" id="payBtn" disabled onclick="handlePayment()">
+        <span class="btn-pay-text" style="display:flex;align-items:center;gap:9px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Proceed to Payment — ₹99
+        </span>
+        <span class="btn-spinner"><span class="spinner-ring"></span></span>
+      </button>
+      <a href="#" class="btn-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </a>
+    </div>
+
+    <div class="secure-note">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      256-bit SSL encrypted · Secured by Razorpay
+    </div>
+
+    <div style="text-align:center;">
+      <div class="rp-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Powered by Razorpay — India's Trusted Payment Gateway
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section" id="faq">
+    <div class="section-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Frequently Asked Questions
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is blood being sold here?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Absolutely not. Blood Connect Sonbhadra is a non-commercial coordination platform. Blood is never bought or sold. The ₹99 charge is strictly for emergency coordination, verification, and communication services.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Why do I need to pay ₹99?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">The fee covers donor database maintenance, SMS/call costs for notifying donors, verification processes, and server costs to keep the emergency system operational 24/7 across Sonbhadra district.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is the payment refundable?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">The service charge is non-refundable once the emergency donor search process has been initiated, as communication costs are incurred immediately. However, if no search was triggered due to a technical error, a full refund will be processed within 5-7 working days.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is my payment information secure?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Yes. All payments are processed via Razorpay, one of India's leading payment gateways. Your card/UPI details are never stored on our servers. All transactions are protected with 256-bit SSL encryption.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How quickly will donors be contacted?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Upon successful payment, our system immediately triggers notifications to matched donors in your area. Typically within 5–15 minutes, nearby donors receive SMS and call alerts. Our team also follows up manually within 30 minutes.</div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY CONTACT -->
+  <div class="emergency-card">
+    <div class="ec-left">
+      <h3>🚨 Need Immediate Help?</h3>
+      <p>Contact our emergency helpline directly — available 24/7</p>
+    </div>
+    <div class="ec-right">
+      <a href="tel:+917007000000" class="ec-btn ec-btn-call">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12 19.79 19.79 0 0 1 1.13 3.38 2 2 0 0 1 3.12 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Helpline
+      </a>
+      <a href="https://wa.me/917007000000" target="_blank" class="ec-btn ec-btn-wa">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="foot-logo">
+    <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M14 25C14 25 4 17.5 4 11a6 6 0 0 1 10-4.47A6 6 0 0 1 24 11c0 6.5-10 14-10 14Z" fill="#C8102E"/><path d="M14 18v-6M11 15h6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+    Blood Connect Sonbhadra U.P.
+  </div>
+  <p>Emergency Blood Coordination Platform · Sonbhadra, Uttar Pradesh</p>
+  <p>Emergency Helpline: <strong>+91 70070 00000</strong> · Email: help@bloodconnectsonbhadra.in</p>
+  <div class="foot-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms &amp; Conditions</a>
+    <a href="#">Refund Policy</a>
+    <a href="#">Contact Us</a>
+    <a href="#">Donor Registration</a>
+  </div>
+  <p class="copy">© 2024 Blood Connect Sonbhadra U.P. · All Rights Reserved<br>
+  <small>This platform is a voluntary coordination service. Blood is never bought or sold.</small></p>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal modal-success">
+    <div class="modal-icon">✅</div>
+    <h2>Payment Successful!</h2>
+    <p>Your emergency blood request has been registered. Donors in Sonbhadra are being notified right now. Our team will contact you within 30 minutes.</p>
+    <button class="modal-close" onclick="closeModal('successModal')">Continue</button>
+  </div>
+</div>
+
+<!-- FAIL MODAL -->
+<div class="modal-overlay" id="failModal">
+  <div class="modal modal-fail">
+    <div class="modal-icon">❌</div>
+    <h2>Payment Failed</h2>
+    <p>Something went wrong with your payment. Please try again or contact our helpline if the issue persists.</p>
+    <button class="modal-close" onclick="closeModal('failModal')">Try Again</button>
+  </div>
+</div>
+
+<script>
+  /* ── TERMS CHECKBOX → ENABLE PAY BTN ── */
+  document.getElementById('tc').addEventListener('change', function() {
+    document.getElementById('payBtn').disabled = !this.checked;
+  });
+
+  /* ── FAQ ACCORDION ── */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  /* ── PAYMENT HANDLER (Razorpay placeholder) ── */
+  function handlePayment() {
+    const btn = document.getElementById('payBtn');
+    if (btn.disabled) return;
+
+    // Loading state
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    /* 
+     * ── RAZORPAY INTEGRATION ──
+     * Replace the setTimeout below with actual Razorpay checkout:
+     *
+     * const options = {
+     *   key: 'YOUR_RAZORPAY_KEY_ID',
+     *   amount: 9900, // ₹99 in paise
+     *   currency: 'INR',
+     *   name: 'Blood Connect Sonbhadra',
+     *   description: 'Emergency Blood Coordination Services',
+     *   image: '/logo.png',
+     *   handler: function(response) {
+     *     // On success
+     *     btn.classList.remove('loading');
+     *     document.getElementById('successModal').classList.add('show');
+     *     // window.location.href = '/success?ref=' + response.razorpay_payment_id;
+     *   },
+     *   prefill: { name: '', email: '', contact: '' },
+     *   theme: { color: '#C8102E' },
+     *   modal: {
+     *     ondismiss: function() {
+     *       btn.classList.remove('loading');
+     *       btn.disabled = false;
+     *       document.getElementById('failModal').classList.add('show');
+     *     }
+     *   }
+     * };
+     * const rzp = new Razorpay(options);
+     * rzp.open();
+     *
+     * Load Razorpay script: <script src="https://checkout.razorpay.com/v1/checkout.js"><\/script>
+     */
+
+    // Simulate payment flow (demo)
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      const success = Math.random() > 0.3; // 70% success rate demo
+      if (success) {
+        document.getElementById('successModal').classList.add('show');
+      } else {
+        btn.disabled = false;
+        document.getElementById('failModal').classList.add('show');
+      }
+    }, 2200);
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+    if (id === 'failModal') {
+      document.getElementById('payBtn').disabled = false;
+    }
+  }
+
+  /* ── CLOSE MODALS ON OVERLAY CLICK ── */
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.svc-card, .breakdown, .total-box, .notice, .free-badge-wrap, .payment-section, .faq-section, .emergency-card').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
