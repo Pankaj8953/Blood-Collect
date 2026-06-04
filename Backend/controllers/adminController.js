@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+// <<<<<<< HEAD
 // // controllers/adminController.js
 
 
@@ -69,7 +69,7 @@ module.exports = {
   getAllEmergency,
   getAllContacts
 };
-=======
+
 // controllers/adminController.js
 
 const user             = require('../models/user');
@@ -110,4 +110,4 @@ const getAllContacts = async (req, res) => {
 };
 
 module.exports = { getAllUsers, getAllEmergency, getAllContacts };
->>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
+// >>>>>>> 1d7040edaff92f3464be0a72efd63d/19117cb77d
