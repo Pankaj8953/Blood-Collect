@@ -14,12 +14,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+<<<<<<< HEAD
 // Uploaded Images
 app.use(
   "/uploads",
   express.static(path.join(__dirname, "uploads"))
 );
 
+=======
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
 // Frontend
 app.use(
  express.static(
@@ -35,8 +38,11 @@ app.use("/api/emergency",require("./routes/emergencyRoutes"));
 app.use("/api/contact",require("./routes/contactRoutes"));
 app.use("/api/admin",require("./routes/adminRoutes"));
 
+<<<<<<< HEAD
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
+=======
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
 // Home Page
 console.log(
  path.join(__dirname,'../frontend/index.html')

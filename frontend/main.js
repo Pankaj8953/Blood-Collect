@@ -276,13 +276,17 @@ function initContact() {
 }
 
 // ── EMERGENCY ──
+<<<<<<< HEAD
 
 // ── EMERGENCY ──
+=======
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
 function initEmergency() {
   console.log("🔥 initEmergency CALLED");
 
   const form = document.getElementById('emergencyForm');
   if (!form) return;
+<<<<<<< HEAD
 
   // Image Preview
   const receiptInput = document.getElementById("hospitalReceipt");
@@ -300,11 +304,23 @@ function initEmergency() {
       }
     });
   }
+=======
+  form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  console.log("🔥 FORM SUBMIT TRIGGERED");
+
+  console.log("contactName:", form.contactName.value);
+  console.log("contactPhone:", form.contactPhone.value);
+  console.log("city:", form.city.value);
+});
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     setLoading('emergencyBtn', true);
 
+<<<<<<< HEAD
     const formData = new FormData();
 
     formData.append(
@@ -365,11 +381,38 @@ function initEmergency() {
         'Please fill in all required fields.'
       );
 
+=======
+    const data = {
+      // patientName: form.patientName.value.trim(),
+      // bloodGroup:  form.bloodGroup.value,
+      // units:       Number(form.units.value),
+      // hospital:    form.hospital.value.trim(),
+      // city:        form.city.value.trim(),
+      // contactName: form.contactName.value.trim(),
+      // contactPhone: form.contactPhone.value.trim(),
+      // message:     form.message.value.trim(),
+
+       patientName: form.querySelector('[name="patientName"]').value.trim(),
+    bloodGroup: form.querySelector('[name="bloodGroup"]').value,
+    units: Number(form.querySelector('[name="units"]').value),
+    hospital: form.querySelector('[name="hospital"]').value.trim(),
+    city: form.querySelector('[name="city"]').value.trim(),
+    contactName: form.querySelector('[name="contactName"]').value.trim(),
+    contactPhone: form.querySelector('[name="contactPhone"]').value.trim(),
+    message: form.querySelector('[name="message"]').value.trim(),
+    };
+
+   
+
+    if (!data.patientName || !data.bloodGroup || !data.hospital || !data.contactPhone) {
+      showAlert('emergencyAlert', 'Please fill in all required fields.');
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
       setLoading('emergencyBtn', false);
       return;
     }
 
     try {
+<<<<<<< HEAD
       const res = await API.submitEmergency(formData);
 
       if (res.success) {
@@ -398,11 +441,23 @@ function initEmergency() {
         'emergencyAlert',
         'Server error. Please try again.'
       );
+=======
+      const res = await API.submitEmergency(data);
+      if (res.success) {
+        showAlert('emergencyAlert', '🚨 Emergency request submitted! Donors will be notified.', 'success');
+        form.reset();
+      } else {
+        showAlert('emergencyAlert', res.message || 'Failed to submit request.');
+      }
+    } catch {
+      showAlert('emergencyAlert', 'Server error. Please try again.');
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
     }
 
     setLoading('emergencyBtn', false);
   });
 }
+<<<<<<< HEAD
 // function initEmergency() {
 //   console.log("🔥 initEmergency CALLED");
 
@@ -458,6 +513,8 @@ function initEmergency() {
 //     setLoading('emergencyBtn', false);
 //   });
 // }
+=======
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
 
 // ── ADMIN ──
 async function initAdmin() {
@@ -544,6 +601,10 @@ async function loadAdminTab(tab) {
   } catch {
     body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Error loading data</td></tr>';
   }
+<<<<<<< HEAD
 }
 
 
+=======
+}
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d

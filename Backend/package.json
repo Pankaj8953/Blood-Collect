@@ -17,8 +17,12 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
+<<<<<<< HEAD
     "mongoose": "^9.6.2",
     "multer": "^2.1.1"
+=======
+    "mongoose": "^9.6.2"
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

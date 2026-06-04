@@ -45,10 +45,18 @@ const emergencySchema = new mongoose.Schema({
     trim: true,
     default: '',
   },
+<<<<<<< HEAD
   hospitalReceipt: {
   type: String,
   default: null,
 },
+=======
+  // status: {
+  //   type: String,
+  //   enum: ['Pending', 'Fulfilled', 'Cancelled'],
+  //   default: 'Pending',
+  // },
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
   status: {
   type: String,
   enum: ['pending', 'fulfilled', 'cancelled'],

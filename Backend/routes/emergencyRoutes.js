@@ -1,14 +1,20 @@
+<<<<<<< HEAD
 
 
 const express = require("express");
 const router = express.Router();
 const multer = require("multer");
 const path = require("path");
+=======
+const express = require("express");
+const router = express.Router();
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
 
 const {
   createEmergency
 } = require("../controllers/emergencyController");
 
+<<<<<<< HEAD
 // Multer Storage
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -51,6 +57,10 @@ const upload = multer({
 router.post(
   "/",
   upload.single("hospitalReceipt"),
+=======
+router.post(
+  "/",
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
   createEmergency
 );
 

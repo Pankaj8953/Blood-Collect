@@ -74,6 +74,7 @@ const API = {
   },
 
   // ── EMERGENCY ──
+<<<<<<< HEAD
   // async submitEmergency(data) {
   //   const res = await fetch(`${API_BASE}/emergency`, {
   //     method: 'POST',
@@ -92,6 +93,17 @@ async submitEmergency(formData) {
 
   return res.json();
 },
+=======
+  async submitEmergency(data) {
+    const res = await fetch(`${API_BASE}/emergency`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.json();
+  },
+
+>>>>>>> 1d7040edaff92f3464be0a72efd63d19117cb77d
   // ── CONTACT ──
   async submitContact(data) {
     const res = await fetch(`${API_BASE}/contact`, {
